@@ -92,54 +92,6 @@ export const photos: MemoryPhoto[] = [
     note: 'It\'s the quiet moments that stay the loudest.',
     position: 'center',
   },
-  {
-    id: 'memory-whatsapp-20260913',
-    file: 'memory-whatsapp-20260913.jpg',
-    alt: 'A precious memory shared on WhatsApp',
-    caption: 'Sent with love, kept forever',
-    note: 'Every message from you is a treasure.',
-    position: 'center',
-  },
-  {
-    id: 'memory-whatsapp-20260916-1',
-    file: 'memory-whatsapp-20260916-1.jpg',
-    alt: 'A lovely moment from our chats',
-    caption: 'Little notes, big heart',
-    note: 'The daily reminders that you care.',
-    position: 'center',
-  },
-  {
-    id: 'memory-whatsapp-20260916-2',
-    file: 'memory-whatsapp-20260916-2.jpg',
-    alt: 'Another sweet memory from our conversations',
-    caption: 'Words that feel like hugs',
-    note: 'Your words wrap around my heart.',
-    position: 'center',
-  },
-  {
-    id: 'memory-whatsapp-20260916-3',
-    file: 'memory-whatsapp-20260916-3.jpg',
-    alt: 'A cherished photo from our shared moments',
-    caption: 'Frames of us',
-    note: 'Every frame tells a story only we know.',
-    position: 'center',
-  },
-  {
-    id: 'memory-whatsapp-20260916-4',
-    file: 'memory-whatsapp-20260916-4.jpg',
-    alt: 'A beautiful memory captured and shared',
-    caption: 'Moments that became memories',
-    note: 'Time flies, but these stay.',
-    position: 'center',
-  },
-  {
-    id: 'memory-whatsapp-20260916-5',
-    file: 'memory-whatsapp-20260916-5.jpg',
-    alt: 'One more precious moment from us',
-    caption: 'The collection keeps growing',
-    note: 'And I want to save every single one.',
-    position: 'center',
-  },
 ]
 
 export const videos = [
@@ -163,20 +115,6 @@ export const videos = [
     title: 'A day to remember',
     description: 'Moving moments that feel like yesterday.',
     poster: 'memory-09b81388.jpg',
-  },
-  {
-    id: 'memory-whatsapp-video-20260913',
-    file: 'memory-whatsapp-video-20260913.mp4',
-    title: 'Shared with love',
-    description: 'A video memory sent across the distance.',
-    poster: 'memory-whatsapp-20260913.jpg',
-  },
-  {
-    id: 'memory-whatsapp-video-20260916',
-    file: 'memory-whatsapp-video-20260916.mp4',
-    title: 'Another day, another memory',
-    description: 'Little videos that mean the world.',
-    poster: 'memory-whatsapp-20260916-1.jpg',
   },
 ]
 
