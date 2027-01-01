@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy to GitHub Pages (main branch /docs)
 
 on:
   push:
@@ -14,11 +14,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Deploy pre-built dist to gh-pages
-        uses: peaceiris/actions-gh-pages@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
-          force_orphan: true
-          user_name: 'github-actions[bot]'
-          user_email: 'github-actions[bot]@users.noreply.github.com'
+          persist-credentials: false
+      - name: Setup Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+      - name: Copy dist to docs folder
+        run: |
+          rm -rf docs
+          cp -r dist docs
+      - name: Commit and push docs
+        run: |
+          git add docs
+          if ! git diff --cached --quiet; then
+            git commit -m "Deploy: update docs folder for GitHub Pages"
+            git push
+          else
+            echo "No changes to deploy"
+          fi
