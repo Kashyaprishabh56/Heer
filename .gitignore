@@ -1,12 +1,1 @@
-# Large media files
-*.MOV
-*.HEIC
-
-# Build outputs
-dist/
 node_modules/
-public/
-*.log
-
-# gh-pages cache (causes submodule issues on Cloudflare Pages)
-node_modules/.cache/gh-pages/
