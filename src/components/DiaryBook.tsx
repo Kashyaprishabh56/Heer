@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight, Heart, Sparkles } from "lucide-react";
 import { type KeyboardEvent, useId, useState } from "react";
 
 /**
- * The diary is intentionally kept in six small chapters so each memory has
+ * The diary is intentionally kept in sixteen small chapters so each memory has
  * breathing room on every screen size. The copy below is the user's message,
  * preserved verbatim and only divided at sentence boundaries.
  */
@@ -18,6 +18,11 @@ export const DIARY_PAGES = [
   "Jab se hum hamesha call par rehne lage hain, baatein badhi hain, toh thoda bohot pyar ke sath-sath ab choti-moti ladaiyan bhi hone lagi hain. Par tum toh jaanti ho na ki main paani ki tarah hoon—shant aur narm—isliye main zyada der tak lad hi nahi paata, baby! Aur waise bhi, ho toh tum sirf aur sirf meri hi. Kitna khushnaseeb hoon main ki tum jaisi haseen aur pyaari insaan mujhe mili ho.",
   "Abhi kuch din pehle jab tumhe periods the, toh uss dard aur mushkil waqt mein tumhare sath rehna, tumhara khyal rakhna—uske baad jab maine dekha ki mere chote se efforts se tumhe thodi si bhi khushi hui, toh mujhe sach mein laga ki main kitna blessed hoon. Tumhari khushi hi mere liye sab kuch hai.",
   "HEER, I LOVE YOU FOREVER! Yeh pyar waqt ke sath aur gehra hota ja raha hai, aur main chahta hoon ki hum hamesha aise hi ek dusre ke sath bane rahein, har sukh-dukh mein, bina kisi doori ke.",
+  "Pata hai, waqt ka pata hi nahi chala ki hum kab itne kareeb aa gaye…\n\nBas ek dusre ko jaante-jaante, hum kab ek dusre ki aadat aur phir zindagi ban gaye.\n\nTere liye sab kuch chhod kar Kolkata aana,\nWoh scooty par hawaaon ke sang saath ghoomna,\nRaste mein ruk kar pav bhaji ke woh swaad,\nPhir Balwant ke paranthe, aur hamari woh chhoti-chhoti nok-jhok,\nWoh ladna, aur phir bina kisi gile-shikwe ke ek ho jana…\nAur jab main bimaar pada, tera mujhe hospital le jana,\nHar ek lamha yaad hai mujhe.\nMaine tere liye jo kuch bhi kiya,\nWoh maine kabhi khwab mein bhi nahi socha tha ki kisi aur ke liye karunga.\nPar tu sabse alag hai—tu sirf meri hai, aur ab mere dil mein hamesha ke liye bas chuki hai.\n\nPhir tera yahan aana, mere ghar ke paas hi rukna,\nTaaki jab bhi dil chahe, main bhaag kar tujhse mil sakun.\nShaadi ke liye nikalne se pehle tera Saket mein rukna,\nWoh saath baith kar Ramayana dekhna,\nAur phir lagatar teen din Sarojini Nagar ki galiyon mein teri shopping ke peeche ghoomna…\nYaar, in saari yaadon ke baad lagta hi nahi ki hum ek pal ke liye bhi door hain.\nBas ek mahina hi hua hai, par aisa mehsoos hota hai jaise sadiyon ka rishta hai hamara.\n\nMeri jaan, main zindagi bhar ke liye tujhe apna banana chahta hoon, main tujhse shaadi karna chahta hoon.\nAb se tera har kaam, teri har khushi aur teri har zimmedari meri hai.\n\nAaj se teri saari galiyan meri ho gayi,\nAaj se tera dil mera ho gaya,\nAur tere bijli ka jo bill hai…\nAaj se woh bhi mera ho gaya.\n\nBaby, I love you the most.\nHappy New Year, meri jaan!\nMain is waqt tere paas shaayad na hoon,\nPar main wahin hoon—har saans mein, har jagah, sirf tere saath hoon.",
+  "Ab jab main yeh likh raha hoon, toh dil mein ek alag hi sukoon hai. Wo proposal ke baad ki raat, tere chehre par jo muskaan thi, wo main kabhi nahi bhool sakta. Tune haan kaha—bas ek word, par usne meri puri zindagi badal di. Ab hum sirf 'hum' nahi, ek 'family' ban rahe hain. Har subah teri aankhon mein dekh kar uthna, raat ko tere haath apne haath mein lekar so jana—yeh sab ab sapna nahi, haqeeqat banne wala hai.",
+  "Socho na, humara ghar hoga—chota sa, par bahut pyaara. Subah ki chai hum dono mil ke banayenge, tu adrak zyada dalegi, main cheeni kam. Weekend pe hum baith ke plan karenge ki kahan jana hai, kya khana hai, kaunse naye jagah explore karni hai. Tere saath har choti cheez bhi celebration lagti hai. Wo teri aankhon mein sapne dekhna, unhe poora karne ki koshish karna—ab yeh meri zimmedari hai, aur main ise poori shiddat se nibhaunga.",
+  "Maine kabhi nahi socha tha ki koi itna khaas ho sakta hai. Tu mere liye sirf partner nahi, tu mera sukoon hai, meri zimmedari hai, meri duniya hai. Jab bhi tu roti hai, mera dil toot jata hai. Jab tu hasati hai, lagta hai jaise saare tyohaar ek saath aa gaye. Tere bina ab zindagi adhuri lagti hai, jaise koi gana bina sur ke. Main wada karta hoon—har mushkil mein tera haath pakde rahunga, har khushi mein tera saathi banoonga, har gham tera apna bana lunga. Kyunki ab 'main' nahi, 'hum' hain.",
+  "Aur jaante ho sabse khoobsurat baat kya hai? Yeh diary ab khatam nahi hogi. Yeh toh bas shuruwat hai. Har naya din, har nayi baat, har nayi yaad—sab yahan likhi jayegi. Humari kahani abhi bahut lambi hai, Heer. Aur main chahta hoon ki tu iska har chapter mere saath likhe. Tere bina koi chapter complete nahi hota. Tere saath har chapter perfect hota hai.\n\nTeri, sirf teri—hamesha ke liye.\n\nWith all my love, forever yours."
 ] as const;
 
 type TurnDirection = "next" | "previous" | null;
@@ -105,7 +110,7 @@ export function DiaryBook({ className = "" }: DiaryBookProps) {
             A little piece of us
           </span>
           <h2 id={titleId}>Dear Diary,</h2>
-          <p>Six pages, written straight from the heart.</p>
+          <p>Sixteen pages, written straight from the heart.</p>
         </div>
 
         <div className="diary-book__shell">

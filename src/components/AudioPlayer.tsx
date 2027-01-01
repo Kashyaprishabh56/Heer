@@ -1,15 +1,22 @@
 import { Music2, Pause, Play, Volume2, VolumeX } from 'lucide-react'
 
+type AudioTrack = 'hawa' | 'khaab' | 'aaj-se-teri'
+
 type AudioPlayerProps = {
   playing: boolean
-  track: 'hawa' | 'khaab'
+  track: AudioTrack
   volume: number
   onToggle: () => void
   onVolume: (volume: number) => void
 }
 
 export function AudioPlayer({ playing, track, volume, onToggle, onVolume }: AudioPlayerProps) {
-  const title = track === 'hawa' ? 'Hawa Banke' : 'Khaab'
+  const titles: Record<AudioTrack, string> = {
+    hawa: 'Hawa Banke',
+    khaab: 'Khaab',
+    'aaj-se-teri': 'Aaj Se Teri',
+  }
+  const title = titles[track]
   return (
     <aside className="music-player" aria-label="Music controls">
       <button

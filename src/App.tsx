@@ -13,6 +13,8 @@ import { MemoriesPage } from './pages/MemoriesPage'
 
 const validPages: SitePage[] = ['home', 'memories', 'diary', 'letter', 'final-surprise']
 
+type AudioTrack = 'hawa' | 'khaab' | 'aaj-se-teri'
+
 function readPage(): SitePage {
   const route = window.location.hash.replace(/^#\/?/, '') || 'home'
   return validPages.includes(route as SitePage) ? (route as SitePage) : 'home'
@@ -22,15 +24,26 @@ function App() {
   const [page, setPage] = useState<SitePage>(readPage)
   const [entered, setEntered] = useState(false)
   const [playing, setPlaying] = useState(false)
-  const [track, setTrack] = useState<'hawa' | 'khaab'>('hawa')
+  const [track, setTrack] = useState<AudioTrack>('hawa')
   const [volume, setVolume] = useState(0.55)
   const [audioProblem, setAudioProblem] = useState(false)
   const audioRef = useRef<HTMLAudioElement>(null)
 
-  const switchTrack = useCallback(async (nextTrack: 'hawa' | 'khaab') => {
+  const getTrackFile = (trackName: AudioTrack): string => {
+    switch (trackName) {
+      case 'hawa':
+        return 'hawa-banke.mp3'
+      case 'khaab':
+        return 'khaab.mp3'
+      case 'aaj-se-teri':
+        return 'aaj-se-teri.mp3'
+    }
+  }
+
+  const switchTrack = useCallback(async (nextTrack: AudioTrack) => {
     const audio = audioRef.current
     if (!audio) return
-    const target = media(nextTrack === 'hawa' ? 'hawa-banke.mp3' : 'khaab.mp3')
+    const target = media(getTrackFile(nextTrack))
     if (!audio.src.endsWith(target.replace('./', '/'))) {
       audio.pause()
       audio.src = target
@@ -73,10 +86,21 @@ function App() {
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
 
+  // Switch to "Aaj Se Teri" when entering Diary page
+  // Switch back to "Hawa Banke" when leaving Diary page (unless on final-surprise with Khaab)
   useEffect(() => {
-    if (entered && page !== 'final-surprise' && track === 'khaab') {
+    if (!entered) return
+
+    if (page === 'diary' && track !== 'aaj-se-teri') {
+      void switchTrack('aaj-se-teri')
+    } else if (page !== 'diary' && page !== 'final-surprise' && track === 'aaj-se-teri') {
+      void switchTrack('hawa')
+    } else if (page === 'final-surprise' && track !== 'khaab') {
+      // Final surprise page handles its own track switch via onStartFinalSong
+    } else if (page !== 'final-surprise' && track === 'khaab') {
       void switchTrack('hawa')
     }
+
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [entered, page, switchTrack, track])
 

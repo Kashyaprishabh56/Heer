@@ -16,6 +16,20 @@ const expectedMedia = [
   { name: 'memory-two.mp4', type: 'MP4', minimumBytes: 20_000 },
   { name: 'hawa-banke.mp3', type: 'MP3', minimumBytes: 100_000 },
   { name: 'khaab.mp3', type: 'MP3', minimumBytes: 100_000 },
+  { name: 'aaj-se-teri.mp3', type: 'MP3', minimumBytes: 100_000 },
+  { name: 'memory-09b81388.jpg', type: 'JPEG', minimumBytes: 10_000 },
+  { name: 'memory-7303ce78.jpg', type: 'JPEG', minimumBytes: 10_000 },
+  { name: 'memory-8299a03d.jpg', type: 'JPEG', minimumBytes: 10_000 },
+  { name: 'memory-d0bd6d02.jpg', type: 'JPEG', minimumBytes: 10_000 },
+  { name: 'memory-whatsapp-20260913.jpg', type: 'JPEG', minimumBytes: 10_000 },
+  { name: 'memory-whatsapp-20260916-1.jpg', type: 'JPEG', minimumBytes: 10_000 },
+  { name: 'memory-whatsapp-20260916-2.jpg', type: 'JPEG', minimumBytes: 10_000 },
+  { name: 'memory-whatsapp-20260916-3.jpg', type: 'JPEG', minimumBytes: 10_000 },
+  { name: 'memory-whatsapp-20260916-4.jpg', type: 'JPEG', minimumBytes: 10_000 },
+  { name: 'memory-whatsapp-20260916-5.jpg', type: 'JPEG', minimumBytes: 10_000 },
+  { name: 'memory-42e797b9.mp4', type: 'MP4', minimumBytes: 20_000 },
+  { name: 'memory-whatsapp-video-20260913.mp4', type: 'MP4', minimumBytes: 20_000 },
+  { name: 'memory-whatsapp-video-20260916.mp4', type: 'MP4', minimumBytes: 20_000 },
 ];
 
 async function readHeader(filePath, byteLength = 256 * 1024) {
