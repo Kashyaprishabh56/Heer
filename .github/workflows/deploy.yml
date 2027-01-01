@@ -24,6 +24,8 @@ jobs:
         run: |
           rm -rf docs
           cp -r dist docs
+          # Force update timestamp
+          touch docs/index.html
       - name: Commit and push docs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
