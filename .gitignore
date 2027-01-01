@@ -5,4 +5,5 @@
 # Build outputs
 dist/
 node_modules/
+public/
 *.log
