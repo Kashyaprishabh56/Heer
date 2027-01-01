@@ -128,6 +128,20 @@ export const photos: MemoryPhoto[] = [
 
 export const videos = [
   {
+    id: 'memory-one',
+    file: 'memory-one.mp4',
+    title: 'A moment worth replaying',
+    description: 'A moving memory from us.',
+    poster: 'memory-09b81388.jpg',
+  },
+  {
+    id: 'memory-two',
+    file: 'memory-two.mp4',
+    title: 'Keep this one close',
+    description: 'Because the best moments deserve to move, laugh, and stay.',
+    poster: 'memory-7303ce78.jpg',
+  },
+  {
     id: 'memory-42e797b9',
     file: 'memory-42e797b9.mp4',
     title: 'A day to remember',
