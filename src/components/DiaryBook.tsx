@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Heart, Sparkles } from "lucide-react";
-import { type KeyboardEvent, useId, useState } from "react";
+import { type KeyboardEvent, useId, useState, useEffect } from "react";
 
 /**
  * The diary is intentionally kept in sixteen small chapters so each memory has
@@ -36,13 +36,15 @@ type ReaderState = {
 export type DiaryBookProps = {
   /** Adds layout spacing without requiring any global styling. */
   className?: string;
+  /** Callback fired when the page changes */
+  onPageChange?: (pageNumber: number, totalPages: number) => void;
 };
 
 /**
  * A self-contained, keyboard-friendly diary reader. Its scoped class names and
  * embedded CSS let it be dropped into a route without depending on a stylesheet.
  */
-export function DiaryBook({ className = "" }: DiaryBookProps) {
+export function DiaryBook({ className = "", onPageChange }: DiaryBookProps) {
   const [reader, setReader] = useState<ReaderState>({
     pageIndex: 0,
     turn: 0,
@@ -53,6 +55,13 @@ export function DiaryBook({ className = "" }: DiaryBookProps) {
   const instructionsId = useId();
   const totalPages = DIARY_PAGES.length;
   const pageNumber = reader.pageIndex + 1;
+
+  // Notify parent of initial page on mount
+  useEffect(() => {
+    if (onPageChange) {
+      onPageChange(1, totalPages);
+    }
+  }, [onPageChange, totalPages]);
 
   const goToPage = (requestedIndex: number) => {
     setReader((current) => {
@@ -68,6 +77,11 @@ export function DiaryBook({ className = "" }: DiaryBookProps) {
         direction: nextIndex > current.pageIndex ? "next" : "previous",
       };
     });
+    // Notify parent of page change
+    if (onPageChange) {
+      const nextIndex = Math.max(0, Math.min(requestedIndex, totalPages - 1));
+      onPageChange(nextIndex + 1, totalPages);
+    }
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
