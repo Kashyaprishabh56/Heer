@@ -56,12 +56,12 @@ export function DiaryBook({ className = "", onPageChange }: DiaryBookProps) {
   const totalPages = DIARY_PAGES.length;
   const pageNumber = reader.pageIndex + 1;
 
-  // Notify parent of initial page on mount
+  // Notify parent of initial page on mount (only once)
   useEffect(() => {
     if (onPageChange) {
       onPageChange(1, totalPages);
     }
-  }, [onPageChange, totalPages]);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const goToPage = (requestedIndex: number) => {
     setReader((current) => {

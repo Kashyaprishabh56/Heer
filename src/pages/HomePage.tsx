@@ -28,10 +28,10 @@ export function HomePage({ navigate }: HomePageProps) {
         <div className="hero-section__art" aria-label="A treasured memory">
           <div className="hero-section__halo" aria-hidden="true" />
           <div className="hero-photo hero-photo--main">
-            <img src={media('chai-stall.jpeg')} alt="A warm chai-stall portrait of a couple sharing a quiet moment" />
+            <img src={media('memory-whatsapp-20260916-3.jpg')} alt="A warm chai-stall portrait of a couple sharing a quiet moment" />
           </div>
           <div className="hero-photo hero-photo--small">
-            <img src={media('same-road.jpeg')} alt="A couple smiling at each other in a car" loading="lazy" />
+            <img src={media('memory-whatsapp-20260916-5.jpg')} alt="A couple smiling at each other in a car" loading="lazy" />
           </div>
           <p className="hero-section__caption">us, in all the little ways</p>
         </div>
@@ -69,7 +69,7 @@ export function HomePage({ navigate }: HomePageProps) {
       </section>
 
       <section className="home-note" aria-label="A note for Heer">
-        <div className="home-note__photo"><img src={media('wine-sari.jpeg')} alt="A warm vintage-style portrait of a couple sitting together" loading="lazy" /></div>
+        <div className="home-note__photo"><img src={media('memory-whatsapp-20260916-2.jpg')} alt="A warm vintage-style portrait of a couple sitting together" loading="lazy" /></div>
         <div className="home-note__copy">
           <p className="eyebrow">A small promise</p>
           <blockquote>“Tumhari muskaan mere din ko roshan kar deti hai.”</blockquote>

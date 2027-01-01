@@ -10,8 +10,9 @@ import { FinalSurprisePage } from './pages/FinalSurprisePage'
 import { HomePage } from './pages/HomePage'
 import { LetterPage } from './pages/LetterPage'
 import { MemoriesPage } from './pages/MemoriesPage'
+import { NewYearPage } from './pages/NewYearPage'
 
-const validPages: SitePage[] = ['home', 'memories', 'diary', 'letter', 'final-surprise']
+const validPages: SitePage[] = ['home', 'memories', 'diary', 'letter', 'new-year', 'final-surprise']
 
 type AudioTrack = 'hawa' | 'khaab' | 'aaj-se-teri'
 
@@ -114,6 +115,7 @@ function App() {
   if (page === 'memories') content = <MemoriesPage navigate={navigate} />
   else if (page === 'diary') content = <DiaryPage navigate={navigate} />
   else if (page === 'letter') content = <LetterPage navigate={navigate} />
+  else if (page === 'new-year') content = <NewYearPage navigate={navigate} />
   else if (page === 'final-surprise') content = <FinalSurprisePage onStartFinalSong={() => void switchTrack('khaab')} />
   else content = <HomePage navigate={navigate} />
 

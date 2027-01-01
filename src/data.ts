@@ -1,4 +1,4 @@
-export type SitePage = 'home' | 'memories' | 'diary' | 'letter' | 'final-surprise'
+export type SitePage = 'home' | 'memories' | 'diary' | 'letter' | 'final-surprise' | 'new-year'
 
 export type MemoryPhoto = {
   id: string
@@ -135,18 +135,11 @@ export const videos = [
     poster: 'memory-09b81388.jpg',
   },
   {
-    id: 'memory-two',
-    file: 'memory-two.mp4',
-    title: 'Keep this one close',
-    description: 'Because the best moments deserve to move, laugh, and stay.',
-    poster: 'memory-7303ce78.jpg',
-  },
-  {
     id: 'memory-42e797b9',
     file: 'memory-42e797b9.mp4',
     title: 'A day to remember',
     description: 'Moving moments that feel like yesterday.',
-    poster: 'memory-09b81388.jpg',
+    poster: 'memory-7303ce78.jpg',
   },
   {
     id: 'memory-whatsapp-video-20260913',
@@ -154,13 +147,6 @@ export const videos = [
     title: 'Shared with love',
     description: 'A video memory sent across the distance.',
     poster: 'memory-whatsapp-20260913.jpg',
-  },
-  {
-    id: 'memory-whatsapp-video-20260916',
-    file: 'memory-whatsapp-video-20260916.mp4',
-    title: 'Another day, another memory',
-    description: 'Little videos that mean the world.',
-    poster: 'memory-whatsapp-20260916-1.jpg',
   },
   {
     id: 'memory-img3196',
@@ -183,6 +169,7 @@ export const navItems: { id: SitePage; label: string }[] = [
   { id: 'memories', label: 'Memories' },
   { id: 'diary', label: 'Diary' },
   { id: 'letter', label: 'Letter' },
+  { id: 'new-year', label: 'New Year' },
   { id: 'final-surprise', label: 'Final surprise' },
 ]
 
