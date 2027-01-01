@@ -1,0 +1,39 @@
+name: Deploy to GitHub Pages (main branch /docs)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+      - name: Copy dist to docs folder
+        run: |
+          rm -rf docs
+          cp -r dist docs
+          # Force update timestamp
+          touch docs/index.html
+      - name: Commit and push docs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git add docs
+          if ! git diff --cached --quiet; then
+            git commit -m "Deploy: update docs folder for GitHub Pages"
+            git push https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git
+          else
+            echo "No changes to deploy"
+          fi
