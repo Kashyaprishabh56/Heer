@@ -13,54 +13,6 @@ export const media = (file: string) => `${import.meta.env.BASE_URL}media/${file}
 
 export const photos: MemoryPhoto[] = [
   {
-    id: 'chai',
-    file: 'chai-stall.jpeg',
-    alt: 'A warm chai-stall portrait of a couple sharing a quiet moment',
-    caption: 'A little chai, a lot of us',
-    note: 'The kind of ordinary moment that somehow feels like a whole story.',
-    position: 'center',
-  },
-  {
-    id: 'road',
-    file: 'same-road.jpeg',
-    alt: 'A pencil-style portrait of a couple smiling together in a car',
-    caption: 'Same road, better together',
-    note: 'Every road feels softer when it leads back to you.',
-    position: 'center',
-  },
-  {
-    id: 'garden',
-    file: 'blossom-garden.jpeg',
-    alt: 'A couple beneath a flowering garden tree',
-    caption: 'Under a thousand flowers',
-    note: 'A little spring, saved forever.',
-    position: 'center',
-  },
-  {
-    id: 'wine',
-    file: 'wine-sari.jpeg',
-    alt: 'A warm vintage-style portrait of a couple sitting together',
-    caption: 'The quiet kind of forever',
-    note: 'My favourite place has always been next to you.',
-    position: 'center',
-  },
-  {
-    id: 'car',
-    file: 'car-sketch.jpeg',
-    alt: 'A sketched portrait of a couple looking at each other in a car',
-    caption: 'The way you look at me',
-    note: 'One look, and the whole world goes quiet.',
-    position: 'center',
-  },
-  {
-    id: 'cassette',
-    file: 'cassette-sketch.jpeg',
-    alt: 'A hand-drawn couple dancing beside a vintage car',
-    caption: 'Our own little movie',
-    note: 'Every memory with you deserves a replay.',
-    position: 'center',
-  },
-  {
     id: 'memory-09b81388',
     file: 'memory-09b81388.jpg',
     alt: 'A candid moment of us sharing a quiet smile',
@@ -175,20 +127,6 @@ export const photos: MemoryPhoto[] = [
 ]
 
 export const videos = [
-  {
-    id: 'memory-one',
-    file: 'memory-one.mp4',
-    title: 'A moment worth replaying',
-    description: 'A moving memory from us.',
-    poster: 'chai-stall.jpeg',
-  },
-  {
-    id: 'memory-two',
-    file: 'memory-two.mp4',
-    title: 'Keep this one close',
-    description: 'Because the best moments deserve to move, laugh, and stay.',
-    poster: 'wine-sari.jpeg',
-  },
   {
     id: 'memory-42e797b9',
     file: 'memory-42e797b9.mp4',
